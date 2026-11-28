@@ -1,0 +1,17 @@
+{
+  "name": "ls-busca",
+  "version": "0.1.0",
+  "description": "Vitrine pública do LS Busca: casamento de alertas, nota de aderência e cliente da API de consulta do PNCP.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --experimental-strip-types \"tests/*.test.mjs\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
