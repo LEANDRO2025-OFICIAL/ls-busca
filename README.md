@@ -28,7 +28,7 @@ As compras públicas brasileiras somam centenas de bilhões de reais por ano e e
 
 ```mermaid
 flowchart LR
-  A[API pública do PNCP] -->|várias vezes por hora| B[Ingestão com limite de taxa e retomada]
+  A[API pública do PNCP] -->|a cada 10 min| B[Ingestão com limite de taxa e retomada]
   B --> C[(PostgreSQL)]
   C --> D[Casamento por termos, UF, modalidade e valor]
   D --> E[Nota de aderência 0 a 100 com motivos]
@@ -113,7 +113,7 @@ Brazilian public procurement adds up to hundreds of billions of reais a year, sp
 3. Searches become alerts; good tenders move through a six-stage pipeline up to the contract.
 4. Bid, session and appeal deadlines go into an exportable calendar (.ics), and expiring certificates are flagged.
 
-The diagram above shows the data flow: PNCP public API, rate-limited ingestion several times an hour, PostgreSQL, matching, scoring, and the features on top.
+The diagram above shows the data flow: PNCP public API, rate-limited ingestion every 10 minutes, PostgreSQL, matching, scoring, and the features on top.
 
 ### Impact
 
