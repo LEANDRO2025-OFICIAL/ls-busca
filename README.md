@@ -1,46 +1,69 @@
-# LS Busca (vitrine pública)
+<p align="center">
+  <img src="docs/imagens/banner.png" alt="LS Busca: todas as licitações abertas do Brasil, filtradas pelo que a sua empresa vende" width="100%">
+</p>
 
-Encontre licitações públicas abertas no PNCP que combinam com o ramo da sua empresa.
+<p align="center">
+  <a href="https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml"><img src="https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0a5c52" alt="Licença MIT">
+  <img src="https://img.shields.io/badge/dados-PNCP%20oficial-0a5c52" alt="Dados oficiais do PNCP">
+</p>
 
-[![CI](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml/badge.svg)](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml)
-![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+<p align="center"><a href="#português">Português</a> &nbsp;|&nbsp; <a href="#english">English</a></p>
 
-Este repositório é uma **vitrine**: mostra, com código aberto e testado, as partes centrais da lógica do LS Busca. O produto completo é um SaaS e o núcleo comercial é mantido em repositório privado por segurança.
+---
 
-## O problema
+## Português
 
-As compras públicas brasileiras estão espalhadas em milhares de órgãos (prefeituras, estados, autarquias, universidades). Uma empresa que quer vender para o governo precisa vasculhar portais diferentes todos os dias. Quem não tem uma equipe dedicada perde oportunidades, muitas vezes por não ter visto o edital a tempo.
+O **LS Busca** lê todas as licitações abertas no Portal Nacional de Contratações Públicas (PNCP), mostra a cada empresa as que combinam com o que ela vende e acompanha cada uma até o contrato, com prazos e documentos de habilitação no mesmo lugar.
 
-## A solução
+Este repositório é a **vitrine aberta** do produto: o código central de casamento e de nota de aderência, testado e sob licença MIT. O SaaS completo está em produção e o núcleo comercial fica em repositório privado, por segurança.
 
-O LS Busca lê continuamente a base pública do PNCP (Portal Nacional de Contratações Públicas), organiza tudo em um só lugar e avisa a empresa quando surge uma licitação do seu ramo, com o motivo do aviso e o prazo para participar.
+<img src="docs/imagens/apresentacao.png" alt="Página de apresentação do LS Busca com o quadro de licitações que encerram nos próximos dias" width="100%">
 
-## Impacto
+### O problema
 
-- **Pequenas empresas:** quem não tinha tempo ou equipe para monitorar portais passa a competir em condições mais próximas das grandes. Mais concorrência tende a baixar preços para o poder público.
-- **Transparência pública:** os dados já são públicos, mas difíceis de usar. Torná-los fáceis de buscar e acompanhar aumenta a participação e o controle social das compras.
+As compras públicas brasileiras somam centenas de bilhões de reais por ano e estão espalhadas por milhares de órgãos: prefeituras, estados, autarquias, universidades e consórcios. Desde a Lei 14.133/2021, todas são publicadas no PNCP, mas a consulta pública não tem busca por texto nem avisa ninguém. A empresa pequena, sem equipe dedicada, perde a licitação certa porque não viu o edital a tempo.
 
-## Funcionalidades (alto nível)
+### Como o LS Busca resolve
 
-- **Busca** por termos, frases e exclusões, com filtros de UF, município, modalidade e valor.
-- **Alertas por ramo:** avisos automáticos quando uma licitação nova combina com o que a empresa vende.
-- **Nota de aderência (0 a 100):** quanto cada licitação combina com o perfil, com os motivos explicados.
-- **Calendário de prazos:** datas de abertura e encerramento de propostas.
-- **Contratos:** acompanhamento de contratos firmados.
+```mermaid
+flowchart LR
+  A[API pública do PNCP] -->|a cada 10 min| B[Ingestão com limite de taxa e retomada]
+  B --> C[(PostgreSQL)]
+  C --> D[Casamento por termos, UF, modalidade e valor]
+  D --> E[Nota de aderência 0 a 100 com motivos]
+  E --> F[Alertas, funil, prazos e documentos]
+```
 
-## O que é aberto aqui
+1. A empresa cadastra o ramo: termos do que vende, termos a excluir, estados e modalidades.
+2. Cada licitação aberta recebe uma **nota de aderência de 0 a 100**, com os motivos à vista.
+3. Buscas viram alertas; as licitações boas vão para um funil de seis fases até o contrato.
+4. Prazos de proposta, sessão e recurso vão para um calendário exportável (.ics), e certidões a vencer aparecem em destaque.
+
+<img src="docs/imagens/aderencia.png" alt="Exemplo da nota de aderência: cada ponto tem um motivo" width="100%">
+
+### Impacto
+
+- **Pequenas empresas competem com as grandes.** Quem não tinha tempo para vasculhar portais passa a ver as oportunidades do seu ramo no mesmo dia em que são publicadas.
+- **Mais concorrência, preço menor para o poder público.** Cada fornecedor a mais numa disputa pressiona o preço para baixo.
+- **Transparência que se usa.** Os dados já são públicos; o LS Busca os torna fáceis de buscar, acompanhar e auditar.
+
+### O que é aberto aqui
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `src/casamento.ts` | Lógica pura do casamento entre alerta e licitação (normalização, leitura de termos, filtros e motivo). |
-| `src/aderencia.ts` | Cálculo da nota de aderência e das faixas (alta, média, baixa). |
-| `src/pncp.ts` | Cliente mínimo da API pública de consulta do PNCP, com retry e backoff, `dataBrasilia` e `paraLinhaLicitacao`. |
-| `tests/` | Testes com `node:test`, sem rede. |
-| `docs/arquitetura.md` | Visão geral da arquitetura. |
+| [`src/casamento.ts`](src/casamento.ts) | Casamento entre alerta e licitação: normalização, frase exata, exclusões, filtros e motivo. |
+| [`src/aderencia.ts`](src/aderencia.ts) | Nota de aderência e faixas (alta, média, baixa). A mesma regra roda no produto. |
+| [`src/pncp.ts`](src/pncp.ts) | Cliente mínimo da API de consulta do PNCP, com nova tentativa e espera crescente. |
+| [`tests/`](tests) | Testes com `node:test`, sem rede. |
+| [`docs/arquitetura.md`](docs/arquitetura.md) | Visão geral da arquitetura. |
 
-Não há dependências de runtime. O que não está aqui (painel, ingestão agendada, banco, contas e demais módulos comerciais) fica no núcleo privado.
+Sem dependências em tempo de execução. Painel, ingestão agendada, banco, contas e licenças ficam no núcleo privado.
 
-## Uso rápido
+<img src="docs/imagens/busca.png" alt="Tela de busca do LS Busca, com dados de demonstração" width="100%">
+<sub>Tela de busca do produto, com dados de demonstração.</sub>
+
+### Uso rápido
 
 ```ts
 import { casar, lerTermos } from "./src/index.ts";
@@ -50,110 +73,72 @@ const resultado = casar(
   { termos, excluidos, uf: "MS", municipio: null, modalidade: null, valorMinCentavos: null, valorMaxCentavos: null },
   { objeto: "Aquisição de cimento", orgao: "Prefeitura", uf: "MS", municipio: "Dourados", modalidadeId: 6, valorCentavos: null },
 );
-// resultado.casa === false (falta "material de construcao" no texto); com os termos certos, vem o motivo.
+// resultado.casa === false: falta "material de construção" no objeto. Com os termos certos, vem o motivo.
 ```
-
-## Desenvolvimento
-
-Requer Node 22 ou superior.
 
 ```bash
 npm install
 npm run typecheck
-npm test
+npm test        # Node 22 ou superior
 ```
 
-## Stack
+### Segurança
 
-TypeScript, Node.js 22, PostgreSQL (no produto), API pública de consulta do PNCP.
+O produto separa os dados por empresa em toda leitura e escrita, guarda senhas só como hash scrypt, limita tentativas de entrada e mantém trilha de auditoria só de acréscimo. Para relatar uma falha, veja [SECURITY.md](SECURITY.md).
 
-## Demo
+### Acesso e contato
 
-https://ls-busca-production.up.railway.app (acesso por convite).
+O LS Busca está em produção, com acesso por convite. Para uma demonstração com o ramo da sua empresa: **lslicitacoes22@gmail.com**.
 
-## Projetos relacionados
+Outros projetos abertos da LS AGI Brasil: [Fiscalize](https://github.com/LEANDRO2025-OFICIAL/fiscalize) (fiscalização de contratos) e [licitacao-14133](https://github.com/LEANDRO2025-OFICIAL/licitacao-14133) (documentos de contratação pela Lei 14.133).
 
-- https://github.com/LEANDRO2025-OFICIAL/fiscalize
-- https://github.com/LEANDRO2025-OFICIAL/licitacao-14133
-
-## Segurança
-
-Veja [SECURITY.md](SECURITY.md).
-
-## Licença
-
-MIT, copyright 2026 LS AGI Brasil. Veja [LICENSE](LICENSE).
+Licença MIT, copyright 2026 LS AGI Brasil. Veja [LICENSE](LICENSE).
 
 ---
 
-# English
+## English
 
-## LS Busca (public showcase)
+**LS Busca** reads every open tender on Brazil's National Public Procurement Portal (PNCP), shows each company the ones that match what it sells, and tracks each tender through to the contract, with deadlines and qualification documents in one place.
 
-Find open public tenders on Brazil's PNCP that match your company's line of business.
-
-This repository is a **showcase**: open, tested code for the core logic of LS Busca. The full product is a SaaS, and the commercial core is kept in a private repository for security reasons.
+This repository is the product's **open showcase**: the core matching and fit-score code, tested and MIT-licensed. The full SaaS runs in production; the commercial core is kept in a private repository for security.
 
 ### The problem
 
-Brazilian public procurement is scattered across thousands of public bodies (city halls, states, agencies, universities). A company that wants to sell to the government has to check many different portals every day. Companies without a dedicated team miss opportunities, often because they never saw the tender notice in time.
+Brazilian public procurement adds up to hundreds of billions of reais a year, spread across thousands of public bodies: city halls, states, agencies, universities and consortia. Since Law 14.133/2021 every tender is published on the PNCP, but the public query has no text search and notifies no one. A small company without a dedicated team misses the right tender because it never saw the notice in time.
 
-### The solution
+### How LS Busca solves it
 
-LS Busca continuously reads the public PNCP (Portal Nacional de Contratações Públicas) data, puts everything in one place, and notifies a company when a tender in its line of business appears, with the reason for the alert and the deadline to participate.
+1. The company registers what it sells: terms to include, terms to exclude, states and procurement types.
+2. Every open tender gets a **fit score from 0 to 100**, with the reasons shown.
+3. Searches become alerts; good tenders move through a six-stage pipeline up to the contract.
+4. Bid, session and appeal deadlines go into an exportable calendar (.ics), and expiring certificates are flagged.
+
+The diagram above shows the data flow: PNCP public API, rate-limited ingestion every 10 minutes, PostgreSQL, matching, scoring, and the features on top.
 
 ### Impact
 
-- **Small businesses:** companies without the time or staff to monitor portals can compete on terms closer to those of large firms. More competition tends to lower prices for the public sector.
-- **Public transparency:** the data is already public but hard to use. Making it easy to search and follow increases participation and social oversight of public purchasing.
-
-### Features (high level)
-
-- **Search** by terms, phrases and exclusions, with filters for state, city, procurement modality and value.
-- **Alerts by line of business:** automatic notices when a new tender matches what the company sells.
-- **Fit score (0 to 100):** how well each tender matches the profile, with the reasons explained.
-- **Deadline calendar:** opening and closing dates for bids.
-- **Contracts:** tracking of signed contracts.
+- **Small businesses compete with large ones.** Companies that had no time to monitor portals see the opportunities in their field the day they are published.
+- **More competition, lower prices for the public sector.** Each extra bidder pushes prices down.
+- **Transparency people actually use.** The data is already public; LS Busca makes it easy to search, follow and audit.
 
 ### What is open here
 
 | File | Content |
 | --- | --- |
-| `src/casamento.ts` | Pure logic matching an alert against a tender (normalization, term parsing, filters, match reason). |
-| `src/aderencia.ts` | Fit score calculation and bands (high, medium, low). |
-| `src/pncp.ts` | Minimal client for the PNCP public query API, with retry and backoff, `dataBrasilia` and `paraLinhaLicitacao`. |
-| `tests/` | Tests using `node:test`, no network needed. |
-| `docs/arquitetura.md` | Architecture overview (in Portuguese). |
+| [`src/casamento.ts`](src/casamento.ts) | Alert-to-tender matching: normalization, exact phrases, exclusions, filters and match reason. |
+| [`src/aderencia.ts`](src/aderencia.ts) | Fit score and bands (high, medium, low). The same rule runs in the product. |
+| [`src/pncp.ts`](src/pncp.ts) | Minimal PNCP query API client with retry and backoff. |
+| [`tests/`](tests) | Tests using `node:test`, no network needed. |
+| [`docs/arquitetura.md`](docs/arquitetura.md) | Architecture overview (Portuguese). |
 
-There are no runtime dependencies. Everything else (dashboard, scheduled ingestion, database, accounts and other commercial modules) lives in the private core.
-
-### Development
-
-Requires Node 22 or newer.
-
-```bash
-npm install
-npm run typecheck
-npm test
-```
-
-### Stack
-
-TypeScript, Node.js 22, PostgreSQL (in the product), PNCP public query API.
-
-### Demo
-
-https://ls-busca-production.up.railway.app (invitation only).
-
-### Related projects
-
-- https://github.com/LEANDRO2025-OFICIAL/fiscalize
-- https://github.com/LEANDRO2025-OFICIAL/licitacao-14133
+No runtime dependencies. Dashboard, scheduled ingestion, database, accounts and licensing live in the private core.
 
 ### Security
 
-See [SECURITY.md](SECURITY.md).
+The product isolates data per company on every read and write, stores passwords only as scrypt hashes, rate-limits sign-in attempts and keeps an append-only audit trail. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-### License
+### Access and contact
 
-MIT, copyright 2026 LS AGI Brasil. See [LICENSE](LICENSE).
+LS Busca is in production, invitation only. For a demo using your company's line of business: **lslicitacoes22@gmail.com**.
+
+MIT License, copyright 2026 LS AGI Brasil. See [LICENSE](LICENSE).
