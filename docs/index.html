@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>LS Licitante: as licitações do seu ramo, com o motivo e o prazo</title>
+<meta name="description" content="O LS Licitante lê a base pública do PNCP e avisa a empresa quando surge uma licitação do seu ramo, com o motivo do aviso e o prazo para participar. A lógica central é aberta e testada neste repositório.">
+<meta property="og:title" content="LS Licitante">
+<meta property="og:description" content="Licitações públicas do seu ramo, com o motivo do aviso e o prazo. Lógica central aberta e testada.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a5c52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a5c52'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='19' fill='%23fff'%3ELS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/vitrine.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="int">
+    <a class="marca" href="#conteudo" aria-label="LS Licitante, início">LS <b>Licitante</b></a>
+    <nav aria-label="Principal">
+      <a class="lk" href="#hoje">O que existe hoje</a>
+      <a class="lk" href="#experimente">Experimente</a>
+      <a class="lk" href="#aberto">Código aberto</a>
+      <a class="lk" href="#em-breve">Em breve</a>
+      <a class="lk" href="#english" lang="en" hreflang="en">English</a>
+      <a class="btn btn-pri" href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero">
+    <div class="int">
+      <div>
+        <p class="rot ent">Para empresas que vendem ao poder público</p>
+        <h1 class="ent">As licitações do seu ramo, com o motivo e o prazo, em um só lugar.</h1>
+        <p class="lead ent">O LS Licitante lê a base pública do PNCP, o Portal Nacional de Contratações Públicas, e avisa a empresa quando surge uma licitação que combina com o que ela vende. Cada aviso diz por que chegou e até quando dá para participar.</p>
+        <div class="acoes ent">
+          <a class="btn btn-pri" href="#experimente">Testar a lógica de alertas</a>
+          <a class="btn btn-sec" href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">Ver o código no GitHub</a>
+        </div>
+        <ul class="fatos ent">
+          <li>Dados públicos do PNCP</li>
+          <li>Lógica central aberta e testada</li>
+          <li>Código aberto sob licença MIT</li>
+          <li>Antes chamado LS Busca</li>
+        </ul>
+      </div>
+      <figure class="aviso-ex">
+        <div class="aviso-topo"><span class="selo selo-aberto">Aviso novo</span><span class="fic">Exemplo ilustrativo</span></div>
+        <h2>Aquisição de cimento, areia e brita para manutenção de vias</h2>
+        <p class="aviso-orgao">Secretaria de Obras (órgão fictício), SP. Pregão eletrônico.</p>
+        <div class="aviso-nota">
+          <div class="num"><strong>85</strong><span>de 100</span></div>
+          <div class="aviso-faixa">
+            <p>Aderência alta</p>
+            <div class="trilho" aria-hidden="true"><i class="n85"></i></div>
+          </div>
+        </div>
+        <dl class="aviso-dados">
+          <div><dt>Motivo</dt><dd>contém "cimento", "areia"; UF atendida: SP</dd></div>
+          <div><dt>Prazo</dt><dd><span class="prazo">propostas encerram em 6 dias</span></dd></div>
+        </dl>
+        <figcaption>Dados inventados para mostrar o formato de um aviso. A nota e o motivo seguem a regra aberta em <code>src/aderencia.ts</code>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="porque">
+    <div class="int">
+      <p class="rot rev">O problema</p>
+      <h2 class="rev">Quem não tem equipe para vasculhar portais perde o edital antes de saber que ele existiu.</h2>
+      <p class="lead rev">As compras públicas brasileiras estão espalhadas por milhares de órgãos: prefeituras, estados, autarquias, universidades. Acompanhar tudo à mão, todos os dias, é um trabalho que pequenas e médias empresas raramente conseguem manter.</p>
+      <div class="tres">
+        <div class="rev">
+          <h3>Tudo em um só lugar</h3>
+          <p>As contratações com propostas em aberto são lidas do PNCP e organizadas para busca, com filtros de UF, município, modalidade e valor.</p>
+        </div>
+        <div class="rev">
+          <h3>Aviso com explicação</h3>
+          <p>O alerta não é uma caixa-preta. Ele informa quais termos do ramo apareceram no edital e quais filtros foram atendidos.</p>
+        </div>
+        <div class="rev">
+          <h3>Prazo à vista</h3>
+          <p>Datas de abertura e de encerramento das propostas ficam em um calendário, para a empresa decidir a tempo se vai participar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="hoje">
+    <div class="int">
+      <p class="rot rev">O que existe hoje</p>
+      <h2 class="rev">Cinco funções no produto. Três partes da lógica abertas para leitura.</h2>
+      <p class="lead rev">O produto completo é um serviço on-line com acesso por convite, e seu núcleo comercial fica em repositório privado. O que decide se um aviso chega, e com que nota, está publicado aqui, com testes.</p>
+      <ul class="funcoes">
+        <li class="rev">
+          <div>
+            <h3>Busca</h3>
+            <p>Texto livre com termos, frases entre aspas e exclusões, mais filtros de UF, município, modalidade e valor.</p>
+          </div>
+          <p class="onde"><span class="selo selo-aberto">Parte aberta</span> Leitura dos termos em <code>src/casamento.ts</code>. A tela de busca fica no produto.</p>
+        </li>
+        <li class="rev">
+          <div>
+            <h3>Alertas por ramo</h3>
+            <p>Para cada licitação nova, o sistema decide quais alertas casam e gera um aviso com o motivo.</p>
+          </div>
+          <p class="onde"><span class="selo selo-aberto">Aberto</span> Regra completa em <code>src/casamento.ts</code>.</p>
+        </li>
+        <li class="rev">
+          <div>
+            <h3>Nota de aderência</h3>
+            <p>Nota de 0 a 100 de quanto a licitação combina com o perfil da empresa, em faixas alta, média e baixa, com os motivos.</p>
+          </div>
+          <p class="onde"><span class="selo selo-aberto">Aberto</span> Cálculo e faixas em <code>src/aderencia.ts</code>.</p>
+        </li>
+        <li class="rev">
+          <div>
+            <h3>Calendário de prazos</h3>
+            <p>Datas de abertura e de encerramento das propostas das licitações acompanhadas.</p>
+          </div>
+          <p class="onde"><span class="selo selo-produto">No produto</span> O tratamento de datas do PNCP está em <code>src/pncp.ts</code>.</p>
+        </li>
+        <li class="rev">
+          <div>
+            <h3>Contratos</h3>
+            <p>Acompanhamento dos contratos firmados.</p>
+          </div>
+          <p class="onde"><span class="selo selo-produto">No produto</span> Sem código nesta vitrine.</p>
+        </li>
+      </ul>
+      <p class="nota rev">Esta página não lista clientes, volumes nem certificações. O que está escrito aqui pode ser conferido no repositório ou, para o produto, em uma demonstração pedida por e-mail.</p>
+    </div>
+  </section>
+
+  <section class="bloco escuro" id="experimente">
+    <div class="int">
+      <p class="rot rev">Experimente</p>
+      <h2 class="rev">A regra de alerta, rodando no seu navegador.</h2>
+      <p class="lead rev">Escreva os termos de um alerta e veja quais das seis licitações de exemplo gerariam aviso, com o motivo e a nota de aderência. Nada do que você digita sai desta página.</p>
+
+      <div class="demo rev">
+        <div class="demo-campos">
+          <div class="campo campo-termos">
+            <label for="d-termos">Termos do alerta</label>
+            <input id="d-termos" type="text" value="cimento -asfalto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="d-dica">
+            <p id="d-dica">Todos os termos precisam aparecer. Use aspas para frases e hífen na frente para excluir.</p>
+          </div>
+          <div class="campo">
+            <label for="d-uf">UF</label>
+            <select id="d-uf">
+              <option value="">Todas</option>
+              <option value="BA">BA</option>
+              <option value="MG">MG</option>
+              <option value="PR">PR</option>
+              <option value="SP">SP</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="d-valor">Valor estimado até</label>
+            <select id="d-valor">
+              <option value="">Sem limite</option>
+              <option value="10000000">R$ 100 mil</option>
+              <option value="100000000">R$ 1 milhão</option>
+            </select>
+          </div>
+        </div>
+        <div class="demo-exemplos" role="group" aria-label="Exemplos de termos">
+          <span>Experimente:</span>
+          <button type="button" class="chip" data-termos="cimento">cimento</button>
+          <button type="button" class="chip" data-termos="cimento -asfalto">cimento -asfalto</button>
+          <button type="button" class="chip" data-termos="&quot;material de construção&quot;">"material de construção"</button>
+          <button type="button" class="chip" data-termos="limpeza -serviços">limpeza -serviços</button>
+        </div>
+        <p class="demo-resumo" id="d-resumo" role="status" aria-live="polite">A demonstração precisa de JavaScript. Sem ele, leia a regra em <code>src/casamento.ts</code>.</p>
+        <ul class="demo-lista" id="d-lista"></ul>
+      </div>
+      <p class="legenda rev">Órgãos, objetos e valores acima são fictícios. A página usa uma cópia em JavaScript de <code>src/casamento.ts</code> e <code>src/aderencia.ts</code>, e um teste do repositório compara as duas versões. Na demonstração, os termos digitados fazem o papel do ramo da empresa no cálculo da nota.</p>
+    </div>
+  </section>
+
+  <section class="bloco" id="como">
+    <div class="int">
+      <p class="rot rev">Como funciona</p>
+      <h2 class="rev">Do dado público ao aviso, em quatro etapas.</h2>
+      <ol class="etapas">
+        <li class="rev">
+          <h3>Consulta ao PNCP</h3>
+          <p>Um cliente lê a API pública de consulta, por modalidade e UF. Quando o portal limita a taxa ou oscila, ele espera e tenta de novo.</p>
+          <span class="selo selo-aberto">Aberto</span>
+        </li>
+        <li class="rev">
+          <h3>Ingestão</h3>
+          <p>Uma rotina agendada converte cada compra em uma linha normalizada e grava no banco de dados do produto.</p>
+          <span class="selo selo-aberto">Parte aberta</span>
+        </li>
+        <li class="rev">
+          <h3>Busca e alertas</h3>
+          <p>Cada licitação nova é comparada com os alertas das empresas. Quando casa, nasce um aviso com o motivo e a nota.</p>
+          <span class="selo selo-aberto">Aberto</span>
+        </li>
+        <li class="rev">
+          <h3>Painel</h3>
+          <p>A empresa vê a busca, os avisos, o calendário de prazos e os contratos em uma interface web.</p>
+          <span class="selo selo-produto">No produto</span>
+        </li>
+      </ol>
+
+      <div class="duas decisoes">
+        <div>
+          <h3 class="sub rev">Decisões que estão no código</h3>
+          <p class="rev suave">São escolhas pequenas, mas mudam o resultado para quem recebe o aviso. Todas têm teste.</p>
+        </div>
+        <ul class="lista">
+          <li class="rev"><strong>Casa no começo da palavra.</strong> “cimento” encontra “cimentos” e não encontra “fornecimento”.</li>
+          <li class="rev"><strong>Sem valor estimado, não entra em faixa de valor.</strong> Se o órgão não informou o valor, o sistema não afirma que a licitação cabe no limite pedido.</li>
+          <li class="rev"><strong>Horário de Brasília.</strong> O PNCP envia datas sem fuso, e elas são lidas como UTC-3. Se o órgão tiver usado outro fuso, o prazo pode divergir em algumas horas.</li>
+          <li class="rev"><strong>Lógica separada do banco.</strong> Casamento e aderência recebem dados e devolvem decisões, sem importar nada. Por isso rodam em teste, e nesta página, sem infraestrutura.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="aberto">
+    <div class="int duas">
+      <div>
+        <p class="rot rev">Código aberto</p>
+        <h2 class="rev">Leia a regra antes de confiar nela.</h2>
+        <p class="lead rev">O repositório público traz a lógica de casamento, a nota de aderência e um cliente mínimo da API de consulta do PNCP, em TypeScript, sem dependências de execução.</p>
+        <dl class="arquivos rev">
+          <div><dt>src/casamento.ts</dt><dd>Normalização de texto, leitura de termos, filtros e motivo do aviso.</dd></div>
+          <div><dt>src/aderencia.ts</dt><dd>Cálculo da nota de 0 a 100 e das faixas.</dd></div>
+          <div><dt>src/pncp.ts</dt><dd>Consulta de propostas abertas, novas tentativas e conversão de datas.</dd></div>
+          <div><dt>tests/</dt><dd>Testes com <code>node:test</code>, que rodam sem rede.</dd></div>
+          <div><dt>docs/arquitetura.md</dt><dd>Visão geral dos componentes e do que é aberto ou privado.</dd></div>
+        </dl>
+      </div>
+      <div class="rev">
+        <div class="term">
+          <div class="barra"><i></i><i></i><i></i><span>terminal</span><button type="button" class="copiar" data-alvo="cmd-testes" aria-label="Copiar comandos">Copiar</button></div>
+          <pre tabindex="0" role="region" aria-label="Comandos para rodar os testes" id="cmd-testes">git clone https://github.com/LEANDRO2025-OFICIAL/ls-busca.git
+cd ls-busca
+npm ci
+npm run typecheck
+npm test</pre>
+        </div>
+        <p class="legenda">Requer Node.js 22 ou superior. O repositório mantém o nome <code>ls-busca</code>, anterior à mudança de nome do produto.</p>
+        <ul class="lista compacta">
+          <li><strong>Licença MIT</strong> para o que está neste repositório.</li>
+          <li><strong>Falha de segurança?</strong> Use o relato privado descrito em <a href="https://github.com/LEANDRO2025-OFICIAL/ls-busca/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>, sem abrir issue pública.</li>
+          <li><strong>O que fica fora.</strong> Painel, ingestão agendada, banco de dados, contas e demais módulos comerciais.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="em-breve">
+    <div class="int">
+      <p class="rot rev">Em breve</p>
+      <h2 class="rev">O que está planejado e ainda não existe.</h2>
+      <p class="lead rev">O LS Licitante quer acompanhar a empresa depois que ela encontra o edital. Os itens abaixo estão em planejamento ou desenvolvimento. Nenhum está disponível hoje e não há data prometida.</p>
+      <ul class="breve">
+        <li class="rev">
+          <span class="selo selo-breve">Em breve</span>
+          <h3>Robô de lances no computador da empresa</h3>
+          <p>Apoio à disputa de lances dentro dos limites que a própria empresa definir, instalado e executado no computador dela.</p>
+        </li>
+        <li class="rev">
+          <span class="selo selo-breve">Em breve</span>
+          <h3>Jurídico com IA</h3>
+          <p>Apoio à redação de peças como impugnações e recursos, com revisão obrigatória de quem assina.</p>
+        </li>
+        <li class="rev">
+          <span class="selo selo-breve">Em breve</span>
+          <h3>Denúncia guiada ao TCE e ao TCU</h3>
+          <p>Roteiro para organizar fatos e documentos antes de levar uma irregularidade ao Tribunal de Contas competente.</p>
+        </li>
+        <li class="rev">
+          <span class="selo selo-breve">Em breve</span>
+          <h3>Planilhas de custos</h3>
+          <p>Modelos para compor custos e formar o preço da proposta.</p>
+        </li>
+        <li class="rev">
+          <span class="selo selo-breve">Em breve</span>
+          <h3>Outros portais além do PNCP</h3>
+          <p>Hoje a única fonte é o PNCP. A leitura de outros portais de compras públicas está no plano.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco borda en" id="english" lang="en">
+    <div class="int duas">
+      <div>
+        <p class="rot rev">In English</p>
+        <h2 class="rev">Public tenders that match your business, with the reason and the deadline.</h2>
+        <p class="rev">LS Licitante (formerly LS Busca) reads Brazil’s public procurement portal, PNCP, and notifies a company when a tender in its line of business appears. Each alert states why it was sent and when bidding closes.</p>
+        <p class="rev">Brazilian public purchasing is spread across thousands of public bodies. Small and mid-sized suppliers without a dedicated team miss tenders they could have won. Making public data easy to follow brings more bidders into each process.</p>
+      </div>
+      <ul class="lista">
+        <li class="rev"><strong>Available today.</strong> Search, alerts by line of business, a 0 to 100 fit score with reasons, a deadline calendar and contract tracking. The product is invitation only.</li>
+        <li class="rev"><strong>Open here.</strong> The alert matching rule, the fit score and a minimal PNCP query client, in TypeScript with tests and no runtime dependencies, under the MIT license. The commercial core is private.</li>
+        <li class="rev"><strong>Planned, not available yet.</strong> A bidding assistant that runs on the customer’s own computer, AI-assisted legal drafting, guided complaints to the Courts of Accounts, cost spreadsheets and sources beyond PNCP.</li>
+        <li class="rev"><strong>Contact.</strong> <a href="mailto:lslicitacoes22@gmail.com?subject=LS%20Licitante">lslicitacoes22@gmail.com</a> or the <a href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">GitHub repository</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco borda final" id="contato">
+    <div class="int caixa">
+      <div>
+        <p class="rot rev">Contato</p>
+        <h2 class="rev">Sua empresa vende para o governo? Peça uma demonstração.</h2>
+        <p class="lead rev">O acesso ao produto é por convite. Escreva contando o que a empresa vende e em quais estados atua.</p>
+      </div>
+      <div class="acoes rev">
+        <a class="btn btn-pri" href="mailto:lslicitacoes22@gmail.com?subject=LS%20Licitante">Enviar e-mail</a>
+        <a class="btn btn-sec" href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">Código no GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="int">
+    <span>LS Licitante, da LS AGI Brasil. Código desta vitrine sob licença MIT.</span>
+    <span>Contato: <a href="mailto:lslicitacoes22@gmail.com?subject=LS%20Licitante">lslicitacoes22@gmail.com</a></span>
+    <p class="ressalva">O LS Licitante é um produto privado e independente. Não é serviço oficial, não tem vínculo com o PNCP nem com órgão público, e usa apenas dados de consulta pública. Avisos e notas são apoio à decisão: confira sempre o edital e os prazos na fonte oficial antes de participar.</p>
+  </div>
+</footer>
+
+<div id="vivo" class="pular" role="status" aria-live="polite"></div>
+<script type="module" src="site/vitrine.js"></script>
+</body>
+</html>

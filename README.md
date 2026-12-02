@@ -1,6 +1,10 @@
-# LS Busca (vitrine pública)
+# LS Licitante (vitrine pública)
 
 Encontre licitações públicas abertas no PNCP que combinam com o ramo da sua empresa.
+
+**Página de apresentação:** https://leandro2025-oficial.github.io/ls-busca/
+
+> O produto se chamava LS Busca e passou a se chamar LS Licitante. O repositório mantém o nome `ls-busca`, e o texto abaixo ainda usa o nome anterior em alguns trechos.
 
 [![CI](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml/badge.svg)](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
