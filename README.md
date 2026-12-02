@@ -2,6 +2,10 @@
 
 Encontre licitações públicas abertas no PNCP que combinam com o ramo da sua empresa.
 
+**Demonstração online (dados fictícios, sem cadastro):** [https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/demo/ls-licitante/](https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/demo/ls-licitante/) · **Página do produto (LS Licitante):** [https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/produtos/ls-licitante.html](https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/produtos/ls-licitante.html)
+
+> **EN:** public showcase of LS Licitante, an opportunity radar that reads Brazil's National Public Procurement Portal (PNCP) and tells suppliers which open tenders match their business, with a 0 to 100 fit score and the reasons. By default it only shows tenders that close in 8 days or more, so there is time to prepare the bid. The full SaaS core is private.
+
 [![CI](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml/badge.svg)](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
