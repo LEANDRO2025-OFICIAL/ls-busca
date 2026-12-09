@@ -13,7 +13,7 @@ Inclua, se possível: versão ou commit, passos para reproduzir e o impacto espe
 
 ## Escopo
 
-Este repositório contém apenas a vitrine pública (lógica pura de casamento, nota de aderência e cliente da API de consulta do PNCP). O núcleo comercial é mantido em repositório privado.
+Este repositório contém apenas a apresentação do produto. Todo o código do LS Licitante é privado. Falhas no sistema em produção podem ser relatadas pelos mesmos canais ou pelo e-mail lslicitacoes22@gmail.com.
 
 ## Security policy (English)
 
