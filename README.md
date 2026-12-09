@@ -1,6 +1,6 @@
 # LS Licitante (vitrine pública)
 
-Licitações públicas do PNCP organizadas para a empresa que vende ao governo: o que combina com o ramo, por que combina e até quando dá para participar.
+O trabalho do setor de licitação de uma empresa que vende ao governo, num só sistema: encontrar a licitação certa, auditar o edital, manter a habilitação em dia, formar preço por item com alerta de exequibilidade, preparar esclarecimento, impugnação, recurso e contrarrazões, analisar concorrentes por CNPJ e cumprir cada prazo. As decisões e a assinatura continuam com a empresa.
 
 [![CI](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml/badge.svg)](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
