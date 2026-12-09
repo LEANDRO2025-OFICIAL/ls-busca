@@ -1,15 +1,12 @@
-# LS Licitante (vitrine pública)
+# LS Licitante
 
-Licitações públicas do PNCP organizadas para a empresa que vende ao governo: o que combina com o ramo, por que combina e até quando dá para participar.
-
-[![CI](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml/badge.svg)](https://github.com/LEANDRO2025-OFICIAL/ls-busca/actions/workflows/ci.yml)
-![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+O trabalho do setor de licitação de uma empresa que vende ao governo, num só sistema: encontrar a licitação certa, auditar o edital, manter a habilitação em dia, formar preço por item com alerta de exequibilidade, preparar esclarecimento, impugnação, recurso e contrarrazões, analisar concorrentes por CNPJ e cumprir cada prazo. As decisões e a assinatura continuam com a empresa.
 
 Apresentação do produto: https://leandro2025-oficial.github.io/ls-busca/
 
 [English version below](#english).
 
-O LS Licitante é um sistema em produção, com acesso por convite. O nome anterior do produto era LS Busca, e por isso o repositório se chama `ls-busca`. Este repositório é a vitrine: mostra, com código aberto e testado, três módulos da lógica do produto. O núcleo comercial fica em repositório privado.
+O LS Licitante é um sistema em produção, com acesso por convite. O nome anterior do produto era LS Busca, e por isso o repositório se chama `ls-busca`. Este repositório só apresenta o produto. O LS Licitante é comercial e todo o código é privado.
 
 ## O problema
 
@@ -45,31 +42,7 @@ O sistema lê o PNCP a cada 10 minutos e mostra todas as licitações disponíve
 - Contratos e comunidade.
 - Robô de lances: hoje só em simulação (veja os limites).
 
-## O que é aberto aqui
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `src/casamento.ts` | Lógica pura do casamento entre alerta e licitação: normalização, leitura de termos, frases e exclusões, filtros e motivo. |
-| `src/aderencia.ts` | Cálculo da nota de aderência e das faixas (alta, média, baixa). |
-| `src/pncp.ts` | Cliente mínimo da API pública de consulta do PNCP, com retry e backoff, `dataBrasilia` e `paraLinhaLicitacao`. |
-| `tests/` | 23 testes com `node:test`, sem rede. |
-| `docs/arquitetura.md` | Visão geral da arquitetura. |
-| `docs/` | Página de apresentação estática (GitHub Pages), sem dependências externas. |
-
-Não há dependências de runtime. O que não está aqui (painel, ingestão agendada, banco, contas, auditoria de edital, peças, robô e demais módulos comerciais) fica no núcleo privado.
-
-## Uso rápido
-
-```ts
-import { casar, lerTermos } from "./src/index.ts";
-
-const { termos, excluidos } = lerTermos('cimento -asfalto "material de construção"');
-const resultado = casar(
-  { termos, excluidos, uf: "MS", municipio: null, modalidade: null, valorMinCentavos: null, valorMaxCentavos: null },
-  { objeto: "Aquisição de cimento", orgao: "Prefeitura de Município Exemplo", uf: "MS", municipio: "Município Exemplo", modalidadeId: 6, valorCentavos: null },
-);
-// resultado.casa === false (falta "material de construcao" no texto); com os termos certos, vem o motivo.
-```
 
 ## Arquitetura em alto nível
 
@@ -81,7 +54,7 @@ flowchart LR
   LOGICA --> PAINEL[Painel web]
 ```
 
-O cliente do PNCP e a lógica de casamento e aderência estão neste repositório. Ingestão, banco e painel são privados. Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
+Todo o código é privado. Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 Stack: TypeScript, Node.js 22, PostgreSQL (no produto), API pública de consulta do PNCP.
 
@@ -99,15 +72,6 @@ Em alto nível, o produto guarda senhas apenas como hash, oferece verificação 
 
 Para relatar uma vulnerabilidade, veja [SECURITY.md](SECURITY.md).
 
-## Desenvolvimento
-
-Requer Node 22 ou superior.
-
-```bash
-npm ci
-npm run typecheck
-npm test
-```
 
 ## Acesso e contato
 
@@ -118,9 +82,9 @@ Acesso por convite, peça pelo e-mail: lslicitacoes22@gmail.com
 - CicloGov, suíte para o órgão público: https://github.com/LEANDRO2025-OFICIAL/fiscalize
 - licitacao-14133, geração e análise de documentos do processo: https://github.com/LEANDRO2025-OFICIAL/licitacao-14133
 
-## Licença
+## Direitos
 
-MIT, copyright 2026 LS AGI Brasil. Veja [LICENSE](LICENSE).
+Produto comercial da LS AGI Brasil. Todo o código é privado; este repositório só apresenta o produto. Todos os direitos reservados.
 
 ---
 
@@ -128,13 +92,13 @@ MIT, copyright 2026 LS AGI Brasil. Veja [LICENSE](LICENSE).
 
 # English
 
-## LS Licitante (public showcase)
+## LS Licitante
 
 Brazilian public tenders from PNCP, organized for companies that sell to government: what fits the company's line of business, why it fits, and how long there is to bid.
 
 Product overview: https://leandro2025-oficial.github.io/ls-busca/en/
 
-LS Licitante is a system in production, invitation only. The product was previously named LS Busca, which is why the repository is called `ls-busca`. This repository is the showcase: open, tested code for three modules of the product logic. The commercial core is kept in a private repository.
+LS Licitante is a system in production, invitation only. The product was previously named LS Busca, which is why the repository is called `ls-busca`. This repository only presents the product. LS Licitante is commercial and all of its code is private.
 
 ### The problem
 
@@ -151,22 +115,10 @@ The system reads PNCP every 10 minutes and shows every available tender, hiding 
 - **Prepare:** AI-drafted challenges and clarification requests prefilled from the tender; declarations; documents and certificates; cost spreadsheets.
 - **Track:** calendar, pipeline and deadline radar; contracts; community; a bidding robot in simulation only.
 
-### What is open here
-
-| File | Content |
-| --- | --- |
-| `src/casamento.ts` | Pure logic matching an alert against a tender: normalization, term, phrase and exclusion parsing, filters, match reason. |
-| `src/aderencia.ts` | Fit score calculation and bands (high, medium, low). |
-| `src/pncp.ts` | Minimal client for the PNCP public query API, with retry and backoff, `dataBrasilia` and `paraLinhaLicitacao`. |
-| `tests/` | 23 tests using `node:test`, no network needed. |
-| `docs/arquitetura.md` | Architecture overview (in Portuguese). |
-| `docs/` | Static overview page (GitHub Pages), no external dependencies. |
-
-There are no runtime dependencies. Everything else (dashboard, scheduled ingestion, database, accounts, notice audit, filings, robot and other commercial modules) lives in the private core.
 
 ### Architecture at a high level
 
-PNCP public API, read every 10 minutes by the ingestion job, feeds a PostgreSQL database. Pure matching and fit-score logic turns tenders into alerts and recommendations, shown in a web dashboard. The PNCP client and the matching and fit-score logic are in this repository; ingestion, database and dashboard are private. See [docs/arquitetura.md](docs/arquitetura.md).
+PNCP public API, read every 10 minutes by the ingestion job, feeds a PostgreSQL database. Pure matching and fit-score logic turns tenders into alerts and recommendations, shown in a web dashboard. All code is private. See [docs/arquitetura.md](docs/arquitetura.md).
 
 Stack: TypeScript, Node.js 22, PostgreSQL (in the product), PNCP public query API.
 
@@ -184,15 +136,6 @@ At a high level, the product stores passwords only as hashes, offers two-step ve
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-### Development
-
-Requires Node 22 or newer.
-
-```bash
-npm ci
-npm run typecheck
-npm test
-```
 
 ### Access and contact
 
@@ -203,6 +146,6 @@ Invitation only, ask by email: lslicitacoes22@gmail.com
 - CicloGov, suite for public bodies: https://github.com/LEANDRO2025-OFICIAL/fiscalize
 - licitacao-14133, generation and review of procurement documents: https://github.com/LEANDRO2025-OFICIAL/licitacao-14133
 
-### License
+### Rights
 
-MIT, copyright 2026 LS AGI Brasil. See [LICENSE](LICENSE).
+Commercial product of LS AGI Brasil. All code is private; this repository only presents the product. All rights reserved.

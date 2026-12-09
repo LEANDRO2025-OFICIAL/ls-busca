@@ -18,7 +18,6 @@
     <nav aria-label="Page sections">
       <ul>
         <li><a href="#does">What it does</a></li>
-        <li><a href="#open">Open code</a></li>
         <li><a href="#limits">Limits</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="../" lang="pt-BR" hreflang="pt-BR">Português</a></li>
@@ -26,11 +25,10 @@
     </nav>
   </header>
   <div class="miolo chamada">
-    <h1>The right tender, seen in time to bid.</h1>
-    <p>LS Licitante reads Brazil's national public procurement portal (PNCP) every 10 minutes, shows what fits a company's line of business and explains why. Then it helps the company decide, prepare its bid and keep track of deadlines.</p>
+    <h1>The work of a bidding department, from tender notice to contract, in one system.</h1>
+    <p>LS Licitante runs the routine that usually takes a team: it finds the right tender, reads the tender notice, keeps qualification documents valid, prices each item, drafts clarification requests, challenges and appeals, watches competitors and tracks every deadline. Decisions and signatures stay with the company.</p>
     <div class="acoes">
       <a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=LS%20Licitante%20invitation">Ask for an invitation by email</a>
-      <a href="https://github.com/LEANDRO2025-OFICIAL/ls-busca">See the open code on GitHub</a>
     </div>
   </div>
 </div>
@@ -117,20 +115,10 @@
   </div>
 </section>
 
-<section class="secao" id="open" aria-labelledby="t-open">
+<section class="secao" id="arquitetura" aria-labelledby="t-arq">
   <div class="miolo">
-    <h2 id="t-open">What is open in the repository</h2>
-    <p class="texto">The full product is a paid service and its core lives in a private repository. The public repository holds three modules of product logic with no runtime dependencies and tests that run offline.</p>
-    <table class="modulos">
-      <thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead>
-      <tbody>
-        <tr><th scope="row"><code>src/casamento.ts</code></th><td>Decides whether a tender matches an alert: text normalization, terms, quoted phrases and exclusions, filters, and the reason for the match.</td></tr>
-        <tr><th scope="row"><code>src/aderencia.ts</code></th><td>Computes the 0 to 100 fit score with its reasons and the high, medium or low band.</td></tr>
-        <tr><th scope="row"><code>src/pncp.ts</code></th><td>Minimal client for the PNCP public query API, with retry and backoff when the portal rate-limits requests.</td></tr>
-        <tr><th scope="row"><code>tests/</code></th><td>23 tests on Node's built-in runner. CI runs type checking and tests on every change.</td></tr>
-      </tbody>
-    </table>
-    <p><a href="https://github.com/LEANDRO2025-OFICIAL/ls-busca">Open the repository on GitHub</a>. MIT license. Code identifiers and comments are in Portuguese.</p>
+    <h2 id="t-arq">A commercial product</h2>
+    <p class="texto">LS Licitante is a paid service. All of its code is private; this page describes how it works without exposing the implementation.</p>
   </div>
 </section>
 
