@@ -1,7 +1,7 @@
 {
   "name": "ls-busca",
   "version": "0.1.0",
-  "description": "Vitrine pública do LS Busca: casamento de alertas, nota de aderência e cliente da API de consulta do PNCP.",
+  "description": "Vitrine pública do LS Licitante (antes LS Busca): casamento de alertas, nota de aderência e cliente da API de consulta do PNCP.",
   "license": "MIT",
   "private": true,
   "type": "module",
