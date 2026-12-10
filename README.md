@@ -4,6 +4,8 @@ O trabalho do setor de licitação de uma empresa que vende ao governo, num só 
 
 Apresentação do produto: https://leandro2025-oficial.github.io/ls-busca/
 
+Demonstrações dos módulos (dados fictícios): https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/demonstracoes.html
+
 [English version below](#english).
 
 O LS Licitante é um sistema em produção, com acesso por convite. O nome anterior do produto era LS Busca, e por isso o repositório se chama `ls-busca`. Este repositório só apresenta o produto. O LS Licitante é comercial e todo o código é privado.
@@ -33,7 +35,8 @@ O sistema lê o PNCP a cada 10 minutos e mostra todas as licitações disponíve
 
 **Preparar**
 
-- Peças: rascunho de impugnação e de pedido de esclarecimento com IA, já preenchido com os dados da licitação.
+- Checklist de habilitação: confere os documentos exigidos no edital com o cofre da empresa na data da sessão.
+- Peças: impugnação e pedido de esclarecimento montados por teses sugeridas pela cláusula do edital, já preenchidos com os dados da licitação e baixados em Word.
 - Declarações, documentos e certidões, planilhas de custos.
 
 **Acompanhar**
@@ -63,7 +66,7 @@ Stack: TypeScript, Node.js 22, PostgreSQL (no produto), API pública de consulta
 - Acesso por convite: o cadastro público está fechado. Para conhecer o sistema, peça pelo e-mail.
 - Fonte de dados: PNCP. O que o órgão não publicou lá não aparece, e dado errado na origem chega errado.
 - Robô de lances só em simulação. O envio real está desligado por padrão até haver parecer jurídico.
-- Auditoria de edital e rascunhos de peças usam IA e precisam de conferência humana.
+- Auditoria de edital e peças são apoio e precisam de conferência humana.
 - O sistema organiza informação e prazos. Não há garantia de resultado em licitação.
 
 ## Segurança
@@ -98,6 +101,8 @@ Brazilian public tenders from PNCP, organized for companies that sell to governm
 
 Product overview: https://leandro2025-oficial.github.io/ls-busca/en/
 
+Module walkthroughs (fictitious data): https://leandro2025-oficial.github.io/LS-AGI-BRASIL/en/produtos/demonstracoes.html
+
 LS Licitante is a system in production, invitation only. The product was previously named LS Busca, which is why the repository is called `ls-busca`. This repository only presents the product. LS Licitante is commercial and all of its code is private.
 
 ### The problem
@@ -112,7 +117,7 @@ The system reads PNCP every 10 minutes and shows every available tender, hiding 
 
 - **Find:** recommendations by line of business with a 0 to 100 fit score and its reasons; search by terms, phrases and exclusions with filters for state, city, procurement type and value; alerts for saved criteria; a home screen with pipeline numbers and upcoming deadlines.
 - **Decide:** tender detail with the items published on PNCP and a per-item price calculator with a low-price feasibility warning; tender notice audit, which reads the notice PDF and points out flaws under Law 14.133/2021 (Professional plan); competitor analysis by company tax ID only, never by an individual's ID, with CEIS and CNEP sanctions when the federal API key is configured.
-- **Prepare:** AI-drafted challenges and clarification requests prefilled from the tender; declarations; documents and certificates; cost spreadsheets.
+- **Prepare:** qualification checklist against the notice on the session date; challenges and clarification requests assembled from suggested arguments, prefilled from the tender; declarations; documents and certificates; cost spreadsheets.
 - **Track:** calendar, pipeline and deadline radar; contracts; community; a bidding robot in simulation only.
 
 
@@ -127,7 +132,7 @@ Stack: TypeScript, Node.js 22, PostgreSQL (in the product), PNCP public query AP
 - Invitation only: public sign-up is closed. Ask by email.
 - Data source: PNCP. What a public body did not publish there does not appear.
 - The bidding robot runs in simulation only. Real submission is off by default until a legal opinion is in place.
-- Notice audits and drafted filings use AI and need human review.
+- Notice audits and drafted filings are support tools and need human review.
 - The system organizes information and deadlines. It does not promise any tender result.
 
 ### Security
